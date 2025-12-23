@@ -1,0 +1,93 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section school-info">
+        <div class="school-logo">
+          <h3>AISB</h3>
+        </div>
+        <p class="school-description">
+          Adrak International School, Barka is committed to providing world-class education 
+          that nurtures young minds and prepares them for global citizenship.
+        </p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <span>Barka, Sultanate of Oman</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <a href="mailto:info&#64;aisboman.com">info&#64;aisboman.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>+968 XXXX XXXX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section quick-links-section">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li *ngFor="let link of quickLinks">
+            <a [href]="link.href" class="footer-link">{{ link.name }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-section programs-section">
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">Primary School (Grades 1-3)</a></li>
+          <li><a href="#" class="footer-link">Elementary (Grades 4-6)</a></li>
+          <li><a href="#" class="footer-link">Middle School (Grades 7-9)</a></li>
+          <li><a href="#" class="footer-link">High School (Grades 10-12)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section social-section">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a 
+            *ngFor="let social of socialLinks" 
+            [href]="social.href" 
+            class="social-link"
+            [title]="social.name"
+          >
+            {{ social.icon }}
+          </a>
+        </div>
+        
+        <div class="newsletter">
+          <h5>Newsletter</h5>
+          <p>Stay updated with our latest news and events</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email" class="newsletter-input">
+            <button class="newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <div class="copyright">
+          <p>&copy; {{ currentYear }} Adrak International School, Barka. All rights reserved.</p>
+        </div>
+        
+        <div class="footer-bottom-links">
+          <a href="#" class="bottom-link">Privacy Policy</a>
+          <a href="#" class="bottom-link">Terms of Service</a>
+          <a href="#" class="bottom-link">Accessibility</a>
+        </div>
+        
+        <button class="back-to-top" (click)="scrollToTop()" title="Back to top">
+          ↑
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bg">
+    <div class="bg-pattern"></div>
+  </div>
+</footer>

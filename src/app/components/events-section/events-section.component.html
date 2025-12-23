@@ -1,0 +1,65 @@
+<section class="events-section section">
+  <div class="container">
+    <div class="events-header">
+      <h2 class="section-title">Upcoming Events</h2>
+      <p class="section-subtitle">Join Us in Our School Community Activities</p>
+    </div>
+
+    <div class="events-timeline">
+      <div 
+        *ngFor="let event of events; let i = index" 
+        class="event-card"
+        [style.--category-color]="getCategoryColor(event.category)"
+      >
+        <div class="event-date">
+          <div class="date-circle">
+            <span class="day">{{ event.date | date:'dd' }}</span>
+            <span class="month">{{ event.date | date:'MMM' }}</span>
+          </div>
+        </div>
+        
+        <div class="event-content">
+          <div class="event-category" [style.background-color]="getCategoryColor(event.category)">
+            {{ event.category }}
+          </div>
+          
+          <h3 class="event-title">{{ event.title }}</h3>
+          
+          <div class="event-meta">
+            <div class="event-time">
+              <span class="time-icon">🕒</span>
+              {{ event.time }}
+            </div>
+            <div class="event-full-date">
+              {{ formatDate(event.date) }}
+            </div>
+          </div>
+          
+          <p class="event-description">{{ event.description }}</p>
+          
+          <div class="event-actions">
+            <button class="btn learn-more">Learn More</button>
+            <button class="btn register">Register</button>
+          </div>
+        </div>
+        
+        <div class="event-connector" *ngIf="i < events.length - 1"></div>
+      </div>
+    </div>
+
+    <div class="events-cta">
+      <div class="cta-content">
+        <h3>Stay Updated</h3>
+        <p>Subscribe to our newsletter to receive updates about upcoming events and school activities.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Enter your email address" class="email-input">
+          <button class="btn subscribe-btn">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="calendar-bg">
+    <div class="calendar-icon">📅</div>
+  </div>
+</section>

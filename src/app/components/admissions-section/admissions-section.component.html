@@ -1,0 +1,195 @@
+<section class="admissions-section section">
+  <div class="container">
+    <div class="admissions-header">
+      <h2 class="section-title">Join Our Community</h2>
+      <p class="section-subtitle">Start Your Journey at AISB</p>
+      <p class="section-description">
+        We welcome students who are eager to learn, grow, and contribute to our vibrant school community. 
+        Our admission process is designed to ensure the best fit for both students and families.
+      </p>
+    </div>
+
+    <div class="admissions-content">
+      <div class="admission-info">
+        <div class="admission-steps">
+          <h3>Admission Process</h3>
+          <div class="steps-container">
+            <div 
+              *ngFor="let step of admissionSteps; let i = index" 
+              class="step-item"
+              [class.active]="i === 0"
+            >
+              <div class="step-number">
+                <span class="step-icon">{{ step.icon }}</span>
+                <span class="number">{{ step.step }}</span>
+              </div>
+              <div class="step-content">
+                <h4>{{ step.title }}</h4>
+                <p>{{ step.description }}</p>
+              </div>
+              <div class="step-connector" *ngIf="i < admissionSteps.length - 1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admission-requirements">
+          <h3>Requirements</h3>
+          <div class="requirements-list">
+            <div class="requirement-item">
+              <span class="req-icon">📄</span>
+              <span>Completed Application Form</span>
+            </div>
+            <div class="requirement-item">
+              <span class="req-icon">🎓</span>
+              <span>Previous Academic Records</span>
+            </div>
+            <div class="requirement-item">
+              <span class="req-icon">📸</span>
+              <span>Recent Passport-sized Photographs</span>
+            </div>
+            <div class="requirement-item">
+              <span class="req-icon">🆔</span>
+              <span>Copy of Birth Certificate</span>
+            </div>
+            <div class="requirement-item">
+              <span class="req-icon">💉</span>
+              <span>Medical & Vaccination Records</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="admission-cta">
+          <button class="btn apply-btn" (click)="toggleForm()">
+            {{ showForm ? 'Hide Application' : 'Apply Now' }}
+          </button>
+          <a href="mailto:info@aisboman.com" class="btn contact-btn">Contact Admissions</a>
+        </div>
+      </div>
+
+      <div class="admission-form" *ngIf="showForm">
+        <div class="form-container">
+          <div class="form-header">
+            <h3>Application Form</h3>
+            <button class="close-form" (click)="toggleForm()">×</button>
+          </div>
+          
+          <form (ngSubmit)="onSubmit()" #admissionForm="ngForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentName">Student Name *</label>
+                <input 
+                  type="text" 
+                  id="studentName" 
+                  name="studentName"
+                  [(ngModel)]="formData.studentName" 
+                  required
+                  class="form-input"
+                  placeholder="Enter student's full name"
+                >
+              </div>
+              
+              <div class="form-group">
+                <label for="grade">Grade Level *</label>
+                <select 
+                  id="grade" 
+                  name="grade"
+                  [(ngModel)]="formData.grade" 
+                  required
+                  class="form-input"
+                >
+                  <option value="">Select Grade</option>
+                  <option *ngFor="let grade of grades" [value]="grade">{{ grade }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="parentName">Parent/Guardian Name *</label>
+                <input 
+                  type="text" 
+                  id="parentName" 
+                  name="parentName"
+                  [(ngModel)]="formData.parentName" 
+                  required
+                  class="form-input"
+                  placeholder="Enter parent/guardian name"
+                >
+              </div>
+              
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone"
+                  [(ngModel)]="formData.phone" 
+                  required
+                  class="form-input"
+                  placeholder="Enter contact number"
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email"
+                [(ngModel)]="formData.email" 
+                required
+                class="form-input"
+                placeholder="Enter email address"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="message">Additional Information</label>
+              <textarea 
+                id="message" 
+                name="message"
+                [(ngModel)]="formData.message" 
+                class="form-input"
+                rows="4"
+                placeholder="Any additional information or questions..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn submit-btn" [disabled]="!admissionForm.form.valid">
+                Submit Application
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="admission-stats">
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Acceptance Rate</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-number">2-3</div>
+        <div class="stat-label">Weeks Processing</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">🌟</div>
+        <div class="stat-number">100%</div>
+        <div class="stat-label">University Placement</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="background-pattern">
+    <div class="pattern-dot"></div>
+    <div class="pattern-dot"></div>
+    <div class="pattern-dot"></div>
+  </div>
+</section>

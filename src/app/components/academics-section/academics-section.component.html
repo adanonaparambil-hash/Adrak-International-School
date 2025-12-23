@@ -1,0 +1,90 @@
+<section class="academics-section section">
+  <div class="container">
+    <div class="academics-header">
+      <h2 class="section-title">Academic Excellence</h2>
+      <p class="section-subtitle">Comprehensive Education from Grades 1 to 12</p>
+      <p class="section-description">
+        Our curriculum is designed to challenge and inspire students at every level, 
+        fostering intellectual curiosity and preparing them for future success.
+      </p>
+    </div>
+
+    <div class="academics-content">
+      <div class="grades-grid">
+        <div 
+          *ngFor="let grade of grades" 
+          class="grade-card"
+          (click)="selectGrade(grade)"
+          [class.active]="selectedGrade === grade"
+        >
+          <div class="grade-icon">{{ grade.icon }}</div>
+          <h3 class="grade-level">{{ grade.level }}</h3>
+          <h4 class="grade-title">{{ grade.title }}</h4>
+          <p class="grade-preview">{{ grade.description }}</p>
+          <div class="card-hover-effect"></div>
+        </div>
+      </div>
+
+      <div class="grade-details" *ngIf="selectedGrade">
+        <div class="details-header">
+          <h3>{{ selectedGrade.level }} - {{ selectedGrade.title }}</h3>
+          <button class="close-btn" (click)="closeDetails()">×</button>
+        </div>
+        
+        <div class="details-content">
+          <p class="details-description">{{ selectedGrade.description }}</p>
+          
+          <div class="subjects-list">
+            <h4>Core Subjects</h4>
+            <div class="subjects-grid">
+              <div 
+                *ngFor="let subject of selectedGrade.subjects" 
+                class="subject-item"
+              >
+                <span class="subject-icon">📖</span>
+                <span class="subject-name">{{ subject }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="details-actions">
+            <button class="btn learn-more-btn">Learn More</button>
+            <button class="btn apply-btn">Apply Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="academic-features">
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h4>International Curriculum</h4>
+        <p>Globally recognized programs preparing students for worldwide opportunities</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">👨‍🏫</div>
+        <h4>Expert Faculty</h4>
+        <p>Highly qualified teachers with international experience and advanced degrees</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h4>Modern Facilities</h4>
+        <p>State-of-the-art laboratories, libraries, and technology-enhanced classrooms</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h4>Excellence Awards</h4>
+        <p>Recognition for outstanding academic achievements and student success</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-books">
+    <div class="book book-1"></div>
+    <div class="book book-2"></div>
+    <div class="book book-3"></div>
+  </div>
+</section>
