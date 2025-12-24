@@ -623,65 +623,124 @@
 }
 
 @media (max-width: 768px) {
+  .hero-section {
+    height: auto;
+    min-height: 100vh;
+    padding: 80px 0 40px;
+  }
+
   .hero-content {
-    padding-top: 110px;
-  }
-
-  .hero-left .hero-title {
-    font-size: 2.2rem;
-    line-height: 1.3;
-    margin-bottom: 1.2rem;
-
-    .word {
-      margin-right: 0.2em;
-
-      &:nth-child(1) {
-        font-size: 0.95em;
-      }
-
-      &:nth-child(5) {
-        font-size: 1.05em;
-      }
-    }
-
-    .location {
-      font-size: 0.42em;
-      padding: 0.8rem 1.5rem;
-      letter-spacing: 3px;
-      margin-top: 1rem;
+    padding-top: 20px;
+    
+    .container {
+      padding: 0 20px;
     }
   }
 
-  .hero-subtitle {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-  }
+  .hero-left {
+    .hero-badge {
+      margin-top: 20px;
+      margin-bottom: 1.5rem;
+      padding: 1rem 1.8rem;
+      font-size: 0.85rem;
+      
+      .badge-icon {
+        font-size: 1.3rem;
+      }
+    }
 
-  .hero-cta {
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
+    .hero-title {
+      font-size: clamp(1.8rem, 8vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      text-align: center;
 
-    .btn {
-      width: 100%;
-      max-width: 280px;
+      .word {
+        margin-right: 0.15em;
+        display: inline-block;
+
+        &:nth-child(1) {
+          font-size: 1em;
+        }
+
+        &:nth-child(5) {
+          font-size: 1em;
+        }
+      }
+
+      .location {
+        font-size: clamp(0.7rem, 3vw, 1rem);
+        padding: 0.8rem 1.5rem;
+        letter-spacing: 2px;
+        margin-top: 1rem;
+        line-height: 1.3;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 4vw, 1.2rem);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .hero-stats {
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      
+      .stat-item {
+        flex: 1;
+        min-width: 100px;
+        padding: 1rem 0.8rem;
+        
+        .stat-number {
+          font-size: 2.2rem;
+        }
+        
+        .stat-label {
+          font-size: 0.85rem;
+        }
+      }
+    }
+
+    .hero-cta {
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+      }
     }
   }
 
   .hero-right {
+    margin-top: 2rem;
+    
     .main-student-showcase {
-      height: 340px;
+      height: 320px;
+      
+      .student-image {
+        height: 240px;
+      }
     }
 
     .school-facilities {
       grid-template-columns: 1fr;
+      gap: 0.8rem;
 
       .facility-item {
         flex-direction: row;
         justify-content: flex-start;
         text-align: left;
         padding: 1rem 1.2rem;
+        gap: 1rem;
 
         .facility-icon {
           font-size: 1.5rem;
@@ -690,6 +749,7 @@
 
         span {
           font-size: 0.9rem;
+          font-weight: 600;
         }
       }
     }
@@ -697,57 +757,155 @@
 }
 
 @media (max-width: 480px) {
-  .hero-left .hero-title {
-    font-size: 1.6rem;
-    line-height: 1.35;
+  .hero-section {
+    padding: 60px 0 30px;
+  }
 
-    .word {
-      &:nth-child(1) {
-        font-size: 0.9em;
+  .hero-content .container {
+    padding: 0 15px;
+  }
+
+  .hero-left {
+    .hero-badge {
+      padding: 0.8rem 1.5rem;
+      font-size: 0.75rem;
+      margin-bottom: 1rem;
+      
+      .badge-text {
+        display: none;
+      }
+      
+      &::after {
+        content: 'Excellence in Education';
+        font-size: 0.75rem;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(1.4rem, 10vw, 2.2rem);
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+
+      .word {
+        margin-right: 0.1em;
+        
+        &:nth-child(1) {
+          font-size: 0.95em;
+        }
+
+        &:nth-child(5) {
+          font-size: 0.95em;
+        }
       }
 
-      &:nth-child(5) {
-        font-size: 1em;
+      .location {
+        font-size: clamp(0.6rem, 3.5vw, 0.9rem);
+        padding: 0.6rem 1.2rem;
+        letter-spacing: 1px;
+        margin-top: 0.8rem;
+        line-height: 1.2;
       }
     }
 
-    .location {
-      font-size: 0.45em;
-      padding: 0.7rem 1.3rem;
-      letter-spacing: 2px;
-      margin-top: 0.8rem;
+    .hero-subtitle {
+      font-size: clamp(0.85rem, 4.5vw, 1.1rem);
+      line-height: 1.4;
+      margin-bottom: 1.2rem;
+      padding: 0 5px;
     }
-  }
 
-  .hero-subtitle {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    margin-bottom: 1.8rem;
-  }
+    .hero-stats {
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      
+      .stat-item {
+        min-width: 90px;
+        padding: 0.8rem 0.6rem;
 
-  .hero-stats {
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    .stat-item {
-      flex: 1;
-      min-width: 120px;
-
-      .stat-number {
-        font-size: 2.2rem;
+        .stat-number {
+          font-size: 1.8rem;
+        }
+        
+        .stat-label {
+          font-size: 0.75rem;
+        }
       }
     }
-  }
 
-  .hero-badge {
-    padding: 1rem 2rem !important;
-    font-size: 0.9rem !important;
+    .hero-cta {
+      gap: 0.8rem;
+
+      .btn {
+        max-width: 260px;
+        padding: 0.9rem 1.8rem;
+        font-size: 0.9rem;
+        
+        .btn-text {
+          font-size: 0.9rem;
+        }
+        
+        .btn-icon {
+          font-size: 1.1rem;
+        }
+      }
+    }
   }
 
   .hero-right {
+    margin-top: 1.5rem;
+    
     .main-student-showcase {
-      height: 300px;
+      height: 280px;
+      
+      .student-image {
+        height: 200px;
+      }
+      
+      .student-content {
+        padding: 1rem 0.8rem;
+        
+        h4 {
+          font-size: 1rem;
+        }
+        
+        p {
+          font-size: 0.8rem;
+        }
+      }
+    }
+
+    .school-facilities {
+      padding: 1rem;
+      
+      .facilities-title {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+      }
+      
+      .facility-item {
+        padding: 0.8rem 1rem;
+        
+        .facility-icon {
+          font-size: 1.3rem;
+        }
+        
+        span {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+
+  .scroll-indicator {
+    bottom: 20px;
+    
+    .scroll-mouse {
+      width: 25px;
+      height: 40px;
+    }
+    
+    .scroll-text {
+      font-size: 0.8rem;
     }
   }
 }

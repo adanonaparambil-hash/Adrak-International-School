@@ -43,22 +43,41 @@
     .logo-text h2 {
       color: #0b2318 !important;
       font-weight: 800 !important;
-      text-shadow: none;
-      background: none;
-      -webkit-background-clip: initial;
-      -webkit-text-fill-color: currentColor;
-      background-clip: initial;
+      text-shadow: none !important;
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      -webkit-text-fill-color: #0b2318 !important;
+      background-clip: initial !important;
 
       &::before {
-        color: #1c482f;
-        text-shadow: none;
+        color: #1c482f !important;
+        text-shadow: none !important;
       }
     }
 
     .logo-text span {
       color: #0b2318 !important;
       font-weight: 600 !important;
-      text-shadow: none;
+      text-shadow: none !important;
+      opacity: 1 !important;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, #0b2318 0%, #2d7a2d 50%, #4caf50 100%) !important;
+      color: white !important;
+      
+      &::before {
+        background: linear-gradient(45deg, #2d7a2d, #0b2318, #2d7a2d) !important;
+      }
+    }
+
+    .header-logo .logo-container .logo-text h2 {
+      color: #0b2318 !important;
+      -webkit-text-fill-color: #0b2318 !important;
+    }
+
+    .header-logo .logo-container .logo-text span {
+      color: #0b2318 !important;
     }
 
     .mobile-menu-toggle span {
@@ -129,7 +148,6 @@
         background: linear-gradient(45deg, #4caf50, #2d7a2d, #4caf50);
         border-radius: 50%;
         z-index: -1;
-        animation: professionalGlow 3s ease-in-out infinite;
       }
     }
 
@@ -289,19 +307,7 @@
   }
 }
 
-@keyframes professionalGlow {
 
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-}
 
 /* Mobile Menu Styles */
 .mobile-menu-toggle {
